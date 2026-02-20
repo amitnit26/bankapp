@@ -1,0 +1,110 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.example</groupId>
+    <artifactId>spark-sample</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Spark Sample</name>
+
+    <properties>
+        <scala.version>2.12.15</scala.version>
+        <spark.version>3.5.0</spark.version>
+        <pureconfig.version>0.17.5</pureconfig.version>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <!-- Spark dependencies -->
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-core_2.12</artifactId>
+            <version>${spark.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-sql_2.12</artifactId>
+            <version>${spark.version}</version>
+        </dependency>
+
+        <!-- PureConfig for YAML configuration -->
+        <dependency>
+            <groupId>com.github.pureconfig</groupId>
+            <artifactId>pureconfig_2.12</artifactId>
+            <version>${pureconfig.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.pureconfig</groupId>
+            <artifactId>pureconfig-yaml_2.12</artifactId>
+            <version>${pureconfig.version}</version>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>2.0.7</version>
+        </dependency>
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>1.33</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <sourceDirectory>src/main/scala</sourceDirectory>
+        <plugins>
+            <!-- Scala compiler plugin -->
+            <plugin>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>4.7.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>compile</goal>
+                            <goal>testCompile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Shade plugin to create runnable JAR -->
+            <plugin>
+
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>3.5.1</version>
+                    <executions>
+                        <execution>
+                            <configuration>
+                                <relocations>
+                                    <relocation>
+                                        <pattern>com.typesafe.config</pattern>
+                                        <shadedPattern>shaded.com.typesafe.config</shadedPattern>
+                                    </relocation>
+
+                                    <relocation>
+                                        <pattern>org.yaml.snakeyaml</pattern>
+                                        <shadedPattern>shaded.org.yaml.snakeyaml</shadedPattern>
+                                    </relocation>
+                                </relocations>
+
+                            </configuration>
+                        </execution>
+                    </executions>
+
+            </plugin>
+
+
+
+
+        </plugins>
+    </build>
+</project>

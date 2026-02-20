@@ -1,0 +1,4 @@
+master: local
+app-name: MyApp
+input-path: /data/input
+output-path: /data/output

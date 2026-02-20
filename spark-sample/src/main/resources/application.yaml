@@ -1,0 +1,9 @@
+spark:
+  master: "local[*]"
+  appName: "SampleSparkJob" # <-- Now this key will map correctly
+database:
+  name: "salesDb"
+  table: "transaction"
+paths:
+  input: "/path/to/output/data"
+  output: "/path/to/input/data"

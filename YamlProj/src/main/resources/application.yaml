@@ -1,0 +1,4 @@
+master: local
+app-name: MySparkApp
+input-path: /data/input
+output-path: /data/output
